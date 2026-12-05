@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulink Model Viewer</title>
+  <link rel="stylesheet" href="src/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" title="Simulink Model Viewer">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <rect x="1.5" y="6" width="6" height="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M7.5 10H13M13 5.5V14.5L18.5 10Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      <span>Model Viewer</span>
+    </div>
+    <nav id="crumbs" class="crumbs" aria-label="Subsystem path"></nav>
+    <div class="tools">
+      <button id="btn-up" type="button" title="Go to parent system (Esc)" disabled>Up</button>
+      <span class="sep"></span>
+      <button id="btn-zoom-out" type="button" title="Zoom out (-)" disabled>−</button>
+      <button id="btn-zoom-reset" type="button" class="zoom-label" title="Reset to 100% (1)" disabled>100%</button>
+      <button id="btn-zoom-in" type="button" title="Zoom in (+)" disabled>+</button>
+      <button id="btn-fit" type="button" title="Fit to view (F)" disabled>Fit</button>
+      <span class="sep"></span>
+      <button id="btn-export" type="button" title="Download this diagram as SVG" disabled>Export SVG</button>
+      <button id="btn-open" type="button" class="primary">Open .slx</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside id="sidebar" class="panel sidebar">
+      <div class="search">
+        <input id="search" type="search" placeholder="Search blocks ( / )" autocomplete="off" spellcheck="false" disabled>
+      </div>
+      <div id="tree" class="tree"></div>
+    </aside>
+
+    <section id="stage" class="stage">
+      <svg id="canvas" class="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="empty" class="empty">
+        <div class="empty-card">
+          <h1>Open a Simulink model</h1>
+          <p>Drop an <code>.slx</code> file anywhere on this page, or choose one. The file is read locally in your browser and never uploaded.</p>
+          <button id="btn-open-2" type="button" class="primary big">Choose file</button>
+          <p class="hint">Double-click a subsystem to look inside · drag to pan · scroll to zoom</p>
+        </div>
+      </div>
+      <div id="error" class="error" hidden></div>
+      <div id="dropmask" class="dropmask" hidden>Drop to open</div>
+    </section>
+
+    <aside id="details" class="panel details"></aside>
+  </main>
+
+  <input id="file" type="file" accept=".slx,.mdl" hidden>
+
+  <script src="src/zip.js"></script>
+  <script src="src/xml.js"></script>
+  <script src="src/model.js"></script>
+  <script src="src/geometry.js"></script>
+  <script src="src/mask.js"></script>
+  <script src="src/blocks.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
